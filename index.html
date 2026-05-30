@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludo Noir</title>
+    <!-- Preload audio to prevent loading delays -->
+    <link rel="preload" href="bgmusic.mp3" as="audio">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- VIDEO BACKGROUND (NOIR) -->
+    <div id="videoContainer" class="video-container">
+        <div class="film-grain"></div>
+        <video id="bgVideo1" class="bg-video active-video" muted playsinline preload="auto"></video>
+        <video id="bgVideo2" class="bg-video" muted playsinline preload="auto"></video>
+    </div>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" src="bgmusic.mp3" loop preload="auto"></audio>
+
+    <!-- MAIN MENU SCREEN -->
+    <div id="mainMenu" class="menu-screen active">
+        <div class="menu-container">
+            <div class="menu-header">
+                <h1 class="game-title">LUDO</h1>
+                <p class="menu-subtitle">Select Your Game Mode</p>
+            </div>
+
+            <div class="player-count-selector" style="text-align: center; margin-bottom: 30px; font-size: 18px;">
+                <label style="font-weight: bold; margin-right: 15px; color: var(--color-dark);">Number of Players:</label>
+                <select id="playerCount" style="padding: 8px 16px; font-size: 18px; border: 2px solid var(--border-color); cursor: pointer;">
+                    <option value="2">2 Players</option>
+                    <option value="3">3 Players</option>
+                    <option value="4" selected>4 Players</option>
+                </select>
+            </div>
+
+            <div class="player-config">
+                <div class="players-grid">
+                    <!-- PLAYER 1 - RED -->
+                    <div class="player-config-card red-config" id="configCardRED">
+                        <div class="player-name">PLAYER 1</div>
+                        <div class="player-color" style="color: var(--color-red);">RED</div>
+                        <div class="type-selector">
+                            <label><input type="radio" name="playerRED" value="local" checked class="player-type"> <span>Local</span></label>
+                            <label><input type="radio" name="playerRED" value="ai" class="player-type"> <span>AI</span></label>
+                        </div>
+                    </div>
+
+                    <!-- PLAYER 2 - YELLOW -->
+                    <div class="player-config-card yellow-config" id="configCardYELLOW">
+                        <div class="player-name">PLAYER 2</div>
+                        <div class="player-color" style="color: var(--color-yellow);">YELLOW</div>
+                        <div class="type-selector">
+                            <label><input type="radio" name="playerYELLOW" value="local" checked class="player-type"> <span>Local</span></label>
+                            <label><input type="radio" name="playerYELLOW" value="ai" class="player-type"> <span>AI</span></label>
+                        </div>
+                    </div>
+
+                    <!-- PLAYER 3 - GREEN -->
+                    <div class="player-config-card green-config" id="configCardGREEN">
+                        <div class="player-name">PLAYER 3</div>
+                        <div class="player-color" style="color: var(--color-green);">GREEN</div>
+                        <div class="type-selector">
+                            <label><input type="radio" name="playerGREEN" value="local" class="player-type"> <span>Local</span></label>
+                            <label><input type="radio" name="playerGREEN" value="ai" checked class="player-type"> <span>AI</span></label>
+                        </div>
+                    </div>
+
+                    <!-- PLAYER 4 - BLUE -->
+                    <div class="player-config-card blue-config" id="configCardBLUE">
+                        <div class="player-name">PLAYER 4</div>
+                        <div class="player-color" style="color: var(--color-blue);">BLUE</div>
+                        <div class="type-selector">
+                            <label><input type="radio" name="playerBLUE" value="local" class="player-type"> <span>Local</span></label>
+                            <label><input type="radio" name="playerBLUE" value="ai" checked class="player-type"> <span>AI</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-actions">
+                <button id="startGameBtn" class="btn-start">START GAME</button>
+                <button id="rulesBtn" class="btn-secondary">RULES</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="gameScreen" class="game-container">
+        <div class="game-layout">
+            <!-- Controls Overlay floating to the side or top -->
+            <div class="game-controls">
+                <div class="header">
+                    <h1>LUDO</h1>
+                    <div class="game-status">
+                        <div class="current-player" id="currentPlayer"></div>
+                        <div class="dice-section">
+                            <button id="rollDice" class="btn-roll">Roll Dice</button>
+                            <div class="dice-display" id="diceDisplay">-</div>
+                        </div>
+                        <button id="backToMenu" class="btn-back">⬅ MENU</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pure Board -->
+            <div class="game-board-container">
+                <div class="game-board" id="gameBoard"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WIN SCREEN -->
+    <div id="winScreen" class="menu-screen">
+        <div class="menu-container" style="text-align: center; border-color: var(--color-green);">
+            <h1 class="game-title" id="winTitle" style="color: var(--color-green); font-size: 60px;">WINNER!</h1>
+            <p class="menu-subtitle" id="winMessage" style="margin-bottom: 40px; font-size: 24px;">Player has won the game!</p>
+            <button id="winBackBtn" class="btn-start">BACK TO MENU</button>
+        </div>
+    </div>
+
+    <!-- TRANSITION OVERLAY -->
+    <div id="transitionOverlay" class="transition-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
